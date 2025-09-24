@@ -158,10 +158,10 @@ docker logs -f aplicacion-asociados
 
 ```bash
 # Health check
-curl http://localhost:8080/
+curl http://localhost:8081/
 
 # Verificar asociados
-curl http://localhost:8080/asociados
+curl http://localhost:8081/asociados
 ```
 
 ## 🔧 Personalización
