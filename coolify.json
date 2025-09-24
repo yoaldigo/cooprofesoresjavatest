@@ -3,7 +3,7 @@
   "description": "Aplicación web para gestión de asociados - Java + Tomcat",
   "type": "docker",
   "dockerfile": "Dockerfile",
-  "port": 8080,
+  "port": 8081,
   "healthcheck": {
     "path": "/",
     "interval": 30,

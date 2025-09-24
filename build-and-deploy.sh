@@ -68,10 +68,10 @@ run_local() {
     sleep 30
     
     # Verificar que la aplicación está funcionando
-    if curl -f http://localhost:8080/ > /dev/null 2>&1; then
+    if curl -f http://localhost:8081/ > /dev/null 2>&1; then
         print_message "✅ Aplicación funcionando correctamente!"
-        print_message "🌐 Accede a: http://localhost:8080"
-        print_message "👥 Asociados: http://localhost:8080/asociados"
+        print_message "🌐 Accede a: http://localhost:8081"
+        print_message "👥 Asociados: http://localhost:8081/asociados"
     else
         print_error "❌ La aplicación no responde. Verificando logs..."
         docker-compose logs
@@ -102,7 +102,7 @@ prepare_coolify() {
     echo "4. Coolify detectará automáticamente el Dockerfile"
     echo "5. La configuración se cargará desde coolify.json"
     echo ""
-    print_message "🚀 Puerto de la aplicación: 8080"
+    print_message "🚀 Puerto de la aplicación: 8081"
     print_message "🏥 Health check: /"
     print_message "📈 Escalamiento automático: Habilitado"
 }

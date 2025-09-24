@@ -90,7 +90,7 @@ RUN echo '<?xml version="1.0" encoding="UTF-8"?>' > $CATALINA_HOME/conf/server.x
     echo '              pathname="conf/tomcat-users.xml" />' >> $CATALINA_HOME/conf/server.xml && \
     echo '  </GlobalNamingResources>' >> $CATALINA_HOME/conf/server.xml && \
     echo '  <Service name="Catalina">' >> $CATALINA_HOME/conf/server.xml && \
-    echo '    <Connector port="8080" protocol="HTTP/1.1"' >> $CATALINA_HOME/conf/server.xml && \
+    echo '    <Connector port="8081" protocol="HTTP/1.1"' >> $CATALINA_HOME/conf/server.xml && \
     echo '               connectionTimeout="20000"' >> $CATALINA_HOME/conf/server.xml && \
     echo '               redirectPort="8443"' >> $CATALINA_HOME/conf/server.xml && \
     echo '               maxThreads="200"' >> $CATALINA_HOME/conf/server.xml && \
@@ -118,8 +118,8 @@ COPY --from=builder /app/target/aplicacion-asociados.war $CATALINA_HOME/webapps/
 ENV JAVA_OPTS="-Djava.awt.headless=true -Dfile.encoding=UTF-8 -server -Xms512m -Xmx2048m -XX:NewSize=256m -XX:MaxNewSize=256m -XX:PermSize=256m -XX:MaxPermSize=256m -XX:+DisableExplicitGC"
 ENV CATALINA_OPTS="-Dspring.profiles.active=production"
 
-# Exponer puerto 8080
-EXPOSE 8080
+# Exponer puerto 8081
+EXPOSE 8081
 
 # Cambiar al usuario tomcat
 USER tomcat
@@ -133,4 +133,4 @@ CMD ["catalina.sh", "run"]
 
 # Healthcheck para Coolify
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:8080/ || exit 1
+    CMD curl -f http://localhost:8081/ || exit 1

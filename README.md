@@ -63,8 +63,8 @@ aplicacion-asociados/
    ```
 
 3. **Acceder a la aplicación**:
-   - URL: http://localhost:8080
-   - La aplicación estará disponible en el puerto 8080
+   - URL: http://localhost:8081
+   - La aplicación estará disponible en el puerto 8081
 
 ### Compilar manualmente (opcional)
 
@@ -86,7 +86,7 @@ mvn clean package
 
 2. **Configuración automática**:
    - Coolify leerá el archivo `coolify.json` para configuración
-   - Puerto: 8080
+   - Puerto: 8081
    - Health check: `/`
    - Escalamiento automático habilitado
 
@@ -106,7 +106,7 @@ mvn clean package
 3. **Configurar en Coolify**:
    - Crear aplicación desde imagen Docker
    - Usar la imagen: `tu-usuario/aplicacion-asociados:latest`
-   - Puerto: 8080
+   - Puerto: 8081
 
 ## ⚙️ Configuración de Escalamiento
 
@@ -129,7 +129,7 @@ La aplicación está configurada para escalamiento automático:
 ## 🔍 Monitoreo y Logs
 
 ### Health Check
-- **Endpoint**: `http://localhost:8080/`
+- **Endpoint**: `http://localhost:8081/`
 - **Intervalo**: 30 segundos
 - **Timeout**: 10 segundos
 - **Reintentos**: 3
