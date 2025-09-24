@@ -1,0 +1,30 @@
+# Docker Compose para desarrollo local y referencia para Coolify
+services:
+  aplicacion-asociados:
+    build: .
+    container_name: aplicacion-asociados
+    ports:
+      - "8080:8080"
+    environment:
+      # Variables de entorno para producción
+      - JAVA_OPTS=-Djava.awt.headless=true -Dfile.encoding=UTF-8 -server -Xms512m -Xmx2048m
+      - CATALINA_OPTS=-Dspring.profiles.active=production
+    volumes:
+      # Volumen para logs (opcional)
+      - ./logs:/opt/tomcat/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    # Configuración de recursos para escalabilidad
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+          cpus: '1.0'
+        reservations:
+          memory: 512M
+          cpus: '0.5'

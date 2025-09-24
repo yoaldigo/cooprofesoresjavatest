@@ -1,0 +1,47 @@
+{
+  "name": "aplicacion-asociados",
+  "description": "Aplicación web para gestión de asociados - Java + Tomcat",
+  "type": "docker",
+  "dockerfile": "Dockerfile",
+  "port": 8080,
+  "healthcheck": {
+    "path": "/",
+    "interval": 30,
+    "timeout": 10,
+    "retries": 3,
+    "start_period": 60
+  },
+  "environment": {
+    "JAVA_OPTS": "-Djava.awt.headless=true -Dfile.encoding=UTF-8 -server -Xms512m -Xmx2048m",
+    "CATALINA_OPTS": "-Dspring.profiles.active=production"
+  },
+  "resources": {
+    "memory": {
+      "min": "512M",
+      "max": "2G"
+    },
+    "cpu": {
+      "min": "0.5",
+      "max": "1.0"
+    }
+  },
+  "scaling": {
+    "enabled": true,
+    "min_replicas": 1,
+    "max_replicas": 5,
+    "target_cpu_utilization": 70,
+    "target_memory_utilization": 80
+  },
+  "volumes": [
+    {
+      "name": "logs",
+      "path": "/opt/tomcat/logs",
+      "type": "persistent"
+    }
+  ],
+  "build": {
+    "context": ".",
+    "dockerfile": "Dockerfile",
+    "args": {}
+  }
+}
